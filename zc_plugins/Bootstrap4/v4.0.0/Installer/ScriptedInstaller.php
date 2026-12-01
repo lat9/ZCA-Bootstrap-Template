@@ -96,10 +96,10 @@ class ScriptedInstaller extends ScriptedInstallBase
                 'css/colorpicker.css',
                 'extra_datafiles/zca_bootstrap_colors.php',
                 'init_includes/init_bc_config.php',
-                'init_includesinit_bc_config_install_or_upgrade.php',
-                'init_includesinit_zca_bootstrap_template_admin.php',
-                'init_includesinit_zca_bootstrap_template_admin_install.php',
-                'init_includesinit_zca_bootstrap_template_admin_update.php',
+                'init_includes/init_bc_config_install_or_upgrade.php',
+                'init_includes/init_zca_bootstrap_template_admin.php',
+                'init_includes/init_zca_bootstrap_template_admin_install.php',
+                'init_includes/init_zca_bootstrap_template_admin_update.php',
                 'javascript/colorpicker.js',
                 'languages/english/lang.zca_bootstrap_colors.php',
                 'languages/english/lang.zca_bootstrap_uninstall.php',
@@ -1303,7 +1303,8 @@ class ScriptedInstaller extends ScriptedInstallBase
                 "UPDATE " . TABLE_CONFIGURATION . "
                     SET configuration_title = '" . $values['configuration_title'] . "',
                         configuration_description = '$description',
-                        sort_order = " . $values['sort_order'] . "
+                        sort_order = " . $values['sort_order'] . ",
+                        is_template_setting = 1
                   WHERE configuration_key = '$key'
                   LIMIT 1"
             );

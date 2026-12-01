@@ -11,7 +11,7 @@
 $template_name = 'ZCA Bootstrap-4';
 $template_version = 'Version 4.0.0';
 $template_author = 'rbarbour (zcadditions.com), lat9 (vinosdefrutastropicales.com), drbyte (zen-cart.com)';
-$template_description = 'A Zen Cart template package built for <em>Zen Cart <b>v3.0.0</b></em> and PHP versions 8.2 through 8.5. The template uses Bootstrap 4.6.2 and Font Awesome 6.5.2.  Additional documentation is available on the template\'s <a href="https://github.com/lat9/ZCA-Bootstrap-Template" target="_blank" rel="noreferrer noopener">GitHub repository</a>.';
+$template_description = 'A Zen Cart encapsulated template package built for <em>Zen Cart <b>v3.0.0</b></em> and PHP versions 8.3 through 8.5. The template uses Bootstrap 4.6.2 and Font Awesome 6.5.2.  Additional documentation is available on the template\'s <a href="https://github.com/lat9/ZCA-Bootstrap-Template" target="_blank" rel="noreferrer noopener">GitHub repository</a>.';
 $template_screenshot = 'ZCA_BOOTSTRAP_TEMPLATE.png';
 
 // -----
