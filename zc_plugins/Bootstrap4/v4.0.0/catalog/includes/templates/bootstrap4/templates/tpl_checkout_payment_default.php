@@ -2,7 +2,7 @@
 /**
  * Page Template
  *
- * BOOTSTRAP v3.8.0
+ * BOOTSTRAP v3.8.2
  *
  * Loaded automatically by index.php?main_page=checkout_payment.<br />
  * Displays the allowed payment modules, for selection by customer.
@@ -185,24 +185,28 @@ if (!$payment_modules->in_special_checkout()) {
         for ($i = 0, $n = count($selection); $i < $n; $i++) {
 ?>
                     <div class="card mb-3">
+                        <div class="card-header">
 <?php
-            if (count($selection) >= 1) {
+            if (count($selection) > 1) {
                 if (empty($selection[$i]['noradio'])) {
                     $radio_value = (isset($_SESSION['payment']) && $selection[$i]['id'] == $_SESSION['payment']);
 ?>
-                        <div class="card-header">
                             <div class="custom-control custom-radio custom-control-inline">
-                                <?= zen_draw_radio_field('payment', $selection[$i]['id'], $radio_value, 'id="pmt-'.$selection[$i]['id'].'"') ?>
+                                <?= zen_draw_radio_field('payment', $selection[$i]['id'], $radio_value, 'id="pmt-' . $selection[$i]['id'] . '"') ?>
+                                <label for="pmt-<?= $selection[$i]['id'] ?>" class="custom-control-label radioButtonLabel"><?= $selection[$i]['module'] ?></label>
+                            </div>
+
 <?php
                 }
             } else {
 ?>
-                                <?= zen_draw_hidden_field('payment', $selection[$i]['id'], 'id="pmt-'.$selection[$i]['id'].'"') ?>
+                            <div class="h5 p-1">
+                                <?= zen_draw_hidden_field('payment', $selection[$i]['id']) ?>
+                                <?= $selection[$i]['module'] ?>
+                            </div>
 <?php
             }
 ?>
-                                <label for="pmt-<?= $selection[$i]['id'] ?>" class="custom-control-label radioButtonLabel"><?= $selection[$i]['module'] ?></label>
-                            </div>
                         </div>
 <?php
             if (zen_config('MODULE_ORDER_TOTAL_COD_STATUS') === 'true' && $selection[$i]['id'] === 'cod') {
