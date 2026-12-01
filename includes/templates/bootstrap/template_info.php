@@ -2,16 +2,16 @@
 /**
  * Template Information File
  * 
- * BOOTSTRAP v3.8.0
+ * BOOTSTRAP v3.8.2
  * @package templateSystem
  * @copyright Copyright 2003-2005 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  */
 $template_name = 'ZCA Bootstrap-4';
-$template_version = 'Version 3.8.0';
+$template_version = 'Version 3.8.2';
 $template_author = 'rbarbour (zcadditions.com), lat9 (vinosdefrutastropicales.com), drbyte (zen-cart.com)';
-$template_description = 'A responsive Zen Cart template built for <em>Zen Cart <b>v2.0.x, v2.1.0, v2.2.x and v3.0.0-dev</b></em> and PHP versions 8.0 through 8.5. The template uses Bootstrap 4.6.2 and Font Awesome 6.5.2.  Additional documentation is available on the template\'s <a href="https://github.com/lat9/ZCA-Bootstrap-Template" target="_blank" rel="noreferrer noopener">GitHub repository</a>.';
+$template_description = 'A responsive Zen Cart template built for <em>Zen Cart <b>v2.x.x</b></em> and PHP versions 8.0 through 8.5. The template uses Bootstrap 4.6.2 and Font Awesome 6.5.2.  Additional documentation is available on the template\'s <a href="https://github.com/lat9/ZCA-Bootstrap-Template" target="_blank" rel="noreferrer noopener">GitHub repository</a>.';
 $template_screenshot = 'ZCA_BOOTSTRAP_TEMPLATE.png';
 
 // -----

@@ -85,8 +85,18 @@ if (zen_is_superuser()) {
 // The ZCA Bootstrap template (and its clones) contains the storefront file /includes/languages/english/extra_definitions/YT/lang.zca_bootstrap_id.php,
 // where YT is the name of the template.  Use the PRESENCE of that file to identify a bootstrap template.
 //
-if ($current_page === (FILENAME_TEMPLATE_SELECT . '.php') && isset($_GET['action'], $_POST['ln']) && $_GET['action'] === 'save') {
-    if (is_file(DIR_FS_CATALOG . DIR_WS_LANGUAGES . 'english/extra_definitions/' . $_POST['ln'] . '/lang.zca_bootstrap_id.php')) {
+if ($current_page === (FILENAME_TEMPLATE_SELECT . '.php') && isset($_GET['action'], $_POST['ln']) && (string)$_GET['action'] === 'save') {
+    if (is_file(DIR_FS_CATALOG . DIR_WS_LANGUAGES . 'english/extra_definitions/' . (string)$_POST['ln'] . '/lang.zca_bootstrap_id.php')) {
+        // -----
+        // This non-encapsulated version of the template is supported for Zen Cart v2.x.x
+        // **ONLY**. Disallow its use on other Zen Cart versions.
+        //
+        if (zen_get_zcversion()[0] !== '2') {
+            $messageStack->add_session(sprintf(ZCA_BOOTSTRAP_NOT_SUPPORTED, (string)$_POST['ln'], zen_get_zcversion()), 'error');
+            zen_redirect(zen_href_link(FILENAME_TEMPLATE_SELECT));
+            return;
+        }
+
         // -----
         // Finally, compare the Zen Cart built-in settings to see if they're different from the ZCA Bootstrap
         // recommendations.  If so, create a log file identifying what's different and let the current admin
