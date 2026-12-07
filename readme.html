@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bootstrap-4 Template for Zen Cart 2.0.0 and Later</title>
+<title>An Encapsulated Bootstrap-4 Template for Zen Cart 3.0.0 and Later</title>
 <style>
 a, a:active,
 a:visited {
@@ -68,7 +68,7 @@ img {
 </head>
 
 <body>
-    <h1>Bootstrap-4 Template for Zen Cart v2.0.x, v2.1.0, v2.2.x and v3.0.0-dev</h1>
+    <h1>Encapsulated Bootstrap-4 Template for Zen Cart v3.0.0-dev</h1>
     <p>Version 3.8.1 by lat9, drbyte, scottcwilson, marco-pm, dbltoe, dennisns7d, brittainmark, torvista, proseLA, daphilli224, retched, highburyeye and piloujp</p>
     <p>Current Support Thread at Zen Cart Forums: <a href="https://www.zen-cart.com/showthread.php?223910-ZCA-Bootstrap-4-Template-Support-Thread" target="_blank">https://www.zen-cart.com/showthread.php?223910-ZCA-Bootstrap-4-Template-Support-Thread</a></p>
     <p>Zen Cart Download Link: <a href="https://www.zen-cart.com/downloads.php?do=file&id=2191" target="_blank">https://www.zen-cart.com/downloads.php?do=file&id=2191</a></p>
@@ -76,66 +76,13 @@ img {
     <p>GitHub Wiki: <a href="https://github.com/lat9/ZCA-Bootstrap-Template/wiki" target="_blank">https://github.com/lat9/ZCA-Bootstrap-Template/wiki</a></p>
 
     <h2>What it does</h2>
-    <p>This template uses <a href="https://getbootstrap.com/docs/4.6/getting-started/introduction/" target="_blank">Bootstrap-4.6.2</a> to provide its styling and builds on the base that Raymond Barbour provided over the past few years, supporting Zen Cart versions 2.0.0 and later &mdash; <em>best supported</em> by version 2.2.2 and later.</p>
+    <p>This encapsulated template package uses <a href="https://getbootstrap.com/docs/4.6/getting-started/introduction/" target="_blank">Bootstrap-4.6.2</a> to provide its styling and builds on the base that Raymond Barbour provided over the past few years, supporting Zen Cart versions 2.0.0 and later &mdash; <em>best supported</em> by version 2.2.2 and later.</p>
     <p>Starting with v3.4.0 of the template, the template-related files needed when used with <a href="https://www.zen-cart.com/downloads.php?do=file&id=2095" target="_blank">One-Page Checkout</a> are also provided:</p>
     <ul>
-        <li>These changes have been validated with v2.6.2 of <em>OPC</em>, I'll suggest upgrading to that version or later prior to upgrading to v3.8.0 or later of the Bootstrap-4 template.</li>
+        <li>These changes have been validated with v2.7.1 of <em>OPC</em>, I'll suggest upgrading to that version or later prior to upgrading to v4.0.0 or later of the Encapsulated Bootstrap-4 template.</li>
         <li>The <a href="https://www.zen-cart.com/downloads.php?do=file&id=2305" target="_blank">previously-distributed</a> (and separate) BS4/OPC integration is no longer supported.</li>
         <li>If you have <em>OPC</em> <em>prior to v2.5.0</em> installed, its <b>Order Total: jQuery Selector</b> configuration setting should be set to <code>#ottotal > .ot-text</code> for the Bootstrap template's use.</li>
     </ul>
-
-    <h2>Bootstrap Template, Files List</h2>
-    <p>The following files are provided in the current template distribution:</p>
-    <ol>
-        <li>/includes/auto_loaders/config.zca_bootstrap.php</li>
-        <li>/includes/classes/ajax/zcAjaxBootstrapSearch.php <span class="smaller">(Added in v3.2.0)</span></li>
-        <li>/includes/classes/observers/ZcaBootstrapObserver.php</li>
-        <li>/includes/classes/zca/zca_message_stack.php</li>
-        <li>/includes/classes/zca/zca_split_page_result.php</li>
-        <li>/includes/classes/zca/zca_site_map.php</li>
-        <li>/includes/extra_datafiles/dist.site-specific-bootstrap-settings.php <span class="smaller">(Added in v3.6.0)</span></li>
-        <li>/includes/functions/zca_bootstrap_functions.php</li>
-        <li>/includes/functions/extra_functions/zen_add_filemtime.php <span class="smaller">(Added in v3.8.0)</span></li>
-        <li>/includes/functions/extra_functions/zen_config.php <span class="smaller">(Added in v3.8.0)</span></li>
-        <li>/includes/init_includes/init_zca_bootstrap.php</li>
-        <li>/includes/languages/bootstrap/lang.english.php <span class="smaller">(Added in v3.7.7)</span></li>
-        <li><span class="removed">/includes/languages/english/bootstrap/lang.account_history_info.php</span> <span class="smaller">(Added in v3.6.0, removed in v3.7.7)</span></li>
-        <li>/includes/languages/english/extra_definitions/bootstrap/*.php</li>
-        <li>/includes/modules/bootstrap/*.php</li>
-        <li>/includes/modules/bootstrap/centerboxes/*.php</li>
-        <li>/includes/modules/pages/account_history/header_php_account_history_zca_bootstrap.php</li>
-        <li>/includes/modules/pages/featured_products/header_php_featured_products_zca_bootstrap.php</li>
-        <li>/includes/modules/pages/page_not_found/header_php_page_not_found_zca_bootstrap.php</li>
-        <li>/includes/modules/pages/product_reviews/header_php_product_reviews_zca_bootstrap.php</li>
-        <li>/includes/modules/pages/product_reviews_info/header_php_product_reviews_info_zca_bootstrap.php</li>
-        <li>/includes/modules/pages/product_reviews_write/header_php_product_reviews_write_zca_bootstrap.php</li>
-        <li>/includes/modules/pages/products_all/header_php_products_all_zca_bootstrap.php</li>
-        <li>/includes/modules/pages/products_new/header_php_products_new_zca_bootstrap.php</li>
-        <li>/includes/modules/pages/shopping_cart/header_php_shopping_cart_zca_bootstrap.php</li>
-        <li>/includes/modules/pages/shopping_cart/jscript_addr_pulldowns_bootstrap.php <span class="smaller">(Added in v3.6.4)</span></li>
-        <li>/includes/modules/pages/site_map/header_php_site_map_zca_bootstrap.php</li>
-        <li>/includes/modules/pages/specials/header_php_specials_zca_bootstrap.php</li>
-        <li>/includes/modules/sideboxes/bootstrap/*.php</li>
-        <li>/includes/templates/bootstrap/*.*</li>
-        <li>/YOUR_ADMIN/zca_bootstrap_colors.php</li>
-        <li>/YOUR_ADMIN/zca_bootstrap_uninstall.php <span class="smaller">(Added in v3.8.0)</span></li>
-        <li>/YOUR_ADMIN/includes/auto_loaders/config.bc.php</li>
-        <li>/YOUR_ADMIN/includes/auto_loaders/config.zca_bootstrap_admin.php</li>
-        <li>/YOUR_ADMIN/includes/css/colorpicker.css</li>
-        <li>/YOUR_ADMIN/includes/extra_datafiles/zca_bootstrap_colors.php</li>
-        <li><span class="removed">/YOUR_ADMIN/includes/functions/extra_functions/zen_cfg_read_only.php</span> <span class="smaller">(Added in v3.2.0, removed in v3.7.0)</span></li>
-        <li>/YOUR_ADMIN/includes/functions/extra_functions/zen_config.php <span class="smaller">(Added in v3.8.0)</span></li>
-        <li>/YOUR_ADMIN/includes/init_includes/init_bc_config.php</li>
-        <li>/YOUR_ADMIN/includes/init_includes/init_bc_config_install_or_upgrade.php <span class="smaller">(Added in v3.5.2)</span></li>
-        <li>/YOUR_ADMIN/includes/init_includes/init_zca_bootstrap_template_admin.php</li>
-        <li>/YOUR_ADMIN/includes/init_includes/init_zca_bootstrap_template_admin_install.php <span class="smaller">(Added in v3.2.0)</span></li>
-        <li>/YOUR_ADMIN/includes/init_includes/init_zca_bootstrap_template_admin_update.php <span class="smaller">(Added in v3.2.0)</span></li>
-        <li>/YOUR_ADMIN/includes/javascript/colorpicker.js</li>
-        <li>/YOUR_ADMIN/includes/languages/english/lang.zca_bootstrap_colors.php</li>
-        <li>/YOUR_ADMIN/includes/languages/english/lang.zca_bootstrap_uninstall.php <span class="smaller">(Added in v3.8.0)</span></li>
-        <li>/YOUR_ADMIN/includes/languages/english/extra_definitions/lang.zca_bootstrap_colors.php</li>
-        <li>/YOUR_ADMIN/includes/languages/english/extra_definitions/lang.zca_bootstrap_messages.php</li>
-    </ol>
 
     <h2>Initial Installation</h2>
     <p>This template currently distributes no <span class="corefile">core-file overwrite</span>; you should <strong>always</strong> backup your cart's database and files prior to making any changes.</p>
