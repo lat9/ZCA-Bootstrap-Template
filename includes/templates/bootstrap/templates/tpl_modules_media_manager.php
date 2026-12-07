@@ -12,7 +12,9 @@
  * require module to aggregate media clips to an array
  */
   require(DIR_WS_MODULES . zen_get_module_directory('media_manager.php'));
-  if ($zv_product_has_media) {
+  if ($zv_product_has_media === false) {
+      return;
+  }
 ?>
 
 <!--bof media manager card-->
@@ -39,8 +41,8 @@ foreach($za_media_manager as $za_media_key => $za_media) {
 
 <?php
   }
-  }
 ?>
   </div>
+ 
 </div>
 <!--eof media manager card-->
