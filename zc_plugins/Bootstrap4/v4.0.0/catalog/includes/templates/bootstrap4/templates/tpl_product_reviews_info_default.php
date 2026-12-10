@@ -2,7 +2,7 @@
 /**
  * Page Template
  * 
- * BOOTSTRAP v3.7.8
+ * BOOTSTRAP v4.0.0
  *
  * @package templateSystem
  * @copyright Copyright 2003-2005 Zen Cart Development Team
@@ -90,6 +90,13 @@ if ($reviews_counter > 1) {
             </div>
             <blockquote class="blockquote mb-0">
                 <div id="productReviewsInfoDefault-content" class="content">
+<?php
+    if (!empty($review_info->fields['reviews_title'])) {
+?>
+                <div class="font-weight-bold"><?= zen_output_string_protected($review_info->fields['reviews_title']) ?></div>
+<?php
+    }
+?>
                     <?= nl2br(zen_output_string_protected(stripslashes($review_info->fields['reviews_text'])), false) ?>
                 </div>
                 <footer class="blockquote-footer">
