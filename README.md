@@ -1,6 +1,8 @@
-# ZCA Bootstrap Template v3.8.0 for zc20x, zc210 and zc22x
+# ZCA Bootstrap Template v4.0.0 for zc300 and later
 
-This Zen Cart template uses a [Bootstrap](https://getbootstrap.com/docs/4.5/getting-started/introduction/) foundation to provide an updated look-and-feel to your Zen Cart.  Since the template is standards-based, it's easier to make layout changes to your store.
+This Zen Cart encapsulated template package uses a [Bootstrap](https://getbootstrap.com/docs/4.5/getting-started/introduction/) foundation to provide an updated look-and-feel to your Zen Cart.  Since the template is standards-based, it's easier to make layout changes to your store.
+
+**Note**: Requires Zen Cart 3.0.0 or later for its proper operation!
 
 ## Zen Cart Links
 
