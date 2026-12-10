@@ -11,8 +11,7 @@ if (function_exists('is_bootstrap_template') && is_bootstrap_template()) {
     } else {
         $products_model = '';
     }
-    
-    unset($reviews_split, $reviews, $reviewsArray);
+
     $reviews_split = new zca_splitPageResults($reviews_query_raw, $tplSetting->MAX_DISPLAY_NEW_REVIEWS);
     $reviews = $db->Execute($reviews_split->sql_query);
     $reviewsArray = [];
@@ -22,6 +21,7 @@ if (function_exists('is_bootstrap_template') && is_bootstrap_template()) {
             'customersName' => $next_review['customers_name'],
             'dateAdded' => $next_review['date_added'],
             'reviewsText' => $next_review['reviews_text'],
+            'reviewsTitle' => $next_review['reviews_title'],
             'reviewsRating' => $next_review['reviews_rating']
         ];
     }

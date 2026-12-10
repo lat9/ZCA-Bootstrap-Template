@@ -2,7 +2,7 @@
 /**
  * Page Template
  * 
- * BOOTSTRAP v3.8.0
+ * BOOTSTRAP v4.0.0
  *
  * @copyright Copyright 2003-2020 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
@@ -98,6 +98,13 @@ if ($reviews_split->number_of_rows > 0) {
             </div>      
             <blockquote class="blockquote mb-3">
                 <div id="productsReview<?= $reviews['id'] ?>-content" class="content">
+<?php
+        if (!empty($reviews['reviewsTitle'])) {
+?>
+                    <div class="font-weight-bold"><?= zen_output_string_protected($reviews['reviewsTitle']) ?></div>
+<?php
+        }
+?>
                     <?= zen_trunc_string(zen_output_string_protected(stripslashes($reviews['reviewsText'])), $tplSetting->MAX_PREVIEW) ?>
                 </div>
                 <footer class="blockquote-footer"><cite title="Source Title"><?= sprintf(TEXT_REVIEW_BY, zen_output_string_protected($reviews['customersName'])) ?></cite></footer>
