@@ -38,7 +38,7 @@ if ($reviews_split->number_of_rows > 0) {
             <?= sprintf(TEXT_REVIEW_DATE_ADDED, zen_date_short($review['date_added'])) ?>
         </div>
         <div id="review<?= $reviews_id ?>-card-body" class="card-body">
-            <h1 id="review<?= $reviews_id ?>-productName" class="productName"><?= $review['products_name'] ?></h1>
+            <h2 id="review<?= $reviews_id ?>-productName" class="productName h1"><?= $review['products_name'] ?></h2>
 
             <div class="row">
                 <div class="col-sm text-center">
@@ -47,23 +47,23 @@ if ($reviews_split->number_of_rows > 0) {
                     </a>
                 </div>
                 <div class="col-sm">
-                    <?= zca_button_link(zen_href_link(FILENAME_PRODUCT_REVIEWS_INFO, 'products_id=' . $products_id . '&reviews_id=' . $reviews_id), BUTTON_READ_REVIEWS_ALT, 'button_read_reviews') ?>
+                    <?= zca_button_link(zen_href_link(FILENAME_PRODUCT_REVIEWS_INFO, 'products_id=' . $products_id . '&reviews_id=' . $reviews_id), BUTTON_READ_REVIEWS_ALT, 'button_read_reviews', 'aria-describedby="review' . $reviews_id . '-productName"') ?>
                     <div class="p-1"></div>
-                    <?= zca_button_link(zen_href_link(zen_get_info_page($products_id), 'products_id=' . $products_id), BUTTON_GOTO_PROD_DETAILS_ALT, 'button_goto_prod_details') ?>
+                    <?= zca_button_link(zen_href_link(zen_get_info_page($products_id), 'products_id=' . $products_id), BUTTON_GOTO_PROD_DETAILS_ALT, 'button_goto_prod_details', 'aria-describedby="review' . $reviews_id . '-productName"') ?>
                 </div>
             </div>
 
             <hr>
 
             <div id="review<?= $reviews_id ?>-rating" class="rating text-center"> 
-                <h3 class="rating"><?= zca_get_rating_stars($review['reviews_rating'], 'xs') ?></h3>
+                <div class="rating h3"><?= zca_get_rating_stars($review['reviews_rating'], 'xs') ?></div>
             </div>
             <blockquote class="blockquote mb-0">
                 <div id="review<?= $reviews_id ?>-content" class="content">
                     <?= zen_trunc_string(nl2br(zen_output_string_protected(stripslashes($review['reviews_text'])), false), $tplSetting->MAX_PREVIEW) ?>
                 </div>
                 <footer class="blockquote-footer">
-                    <cite title="Source Title"><?= sprintf(TEXT_REVIEW_BY, zen_output_string_protected($review['customers_name'])) ?></cite>
+                    <cite><?= sprintf(TEXT_REVIEW_BY, zen_output_string_protected($review['customers_name'])) ?></cite>
                 </footer>
             </blockquote>
         </div>

@@ -15,7 +15,7 @@
 ?>
 <div id="checkoutConfirmationDefault" class="centerColumn">
     <div class="progress">
-      <div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
+      <div class="progress-bar" role="progressbar" aria-labelledby="checkoutConfirmationDefault-pageHeading" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">75%</div>
     </div>
 
     <h1 id="checkoutConfirmationDefault-pageHeading" class="pageHeading"><?= HEADING_TITLE ?></h1>
@@ -32,9 +32,9 @@ if ($messageStack->size('checkout') > 0) {
 ?>
     <div class="card-columns">
         <div id="billingAddress-card" class="card mb-3">
-            <h4 id="billingAddress-card-header" class="card-header">
+            <h2 id="billingAddress-card-header" class="card-header h4">
                 <?= HEADING_BILLING_ADDRESS ?>
-            </h4>
+            </h2>
 
             <div id="billingAddress-card-body" class="card-body p-3">
                 <div class="card-deck">
@@ -59,9 +59,9 @@ if (!$flagDisablePaymentAddressChange) {
 <?php
   $class = &$_SESSION['payment'];
 ?>
-                        <h4 id="paymentMethod-card-header" class="card-header">
+                        <h3 id="paymentMethod-card-header" class="card-header h4">
                             <?= HEADING_PAYMENT_METHOD ?>
-                        </h4>
+                        </h3>
                         <div id="paymentMethod-card-body" class="card-body">
                             <h4 id="paymentMethod-paymentTitle">
                                 <?= $GLOBALS[$class]->title ?>
@@ -100,9 +100,9 @@ if (is_array($payment_modules->modules)) {
 if ($_SESSION['sendto'] != false) {
 ?>
         <div id="deliveryAddress-card" class="card mb-3">
-            <h4 id="deliveryAddress-card-header" class="card-header">
+            <h2 id="deliveryAddress-card-header" class="card-header h4">
                 <?= HEADING_DELIVERY_ADDRESS ?>
-            </h4>
+            </h2>
             <div id="deliveryAddress-card-body" class="card-body p-3">
                 <div class="card-deck">
                     <div id="shipToAddress-card" class="card">
@@ -120,9 +120,9 @@ if ($_SESSION['sendto'] != false) {
     if ($order->info['shipping_method']) {
 ?>
                     <div id="shippingMethod-card" class="card">
-                        <h4 id="shippingMethod-card-header" class="card-header">
+                        <h3 id="shippingMethod-card-header" class="card-header h4">
                             <?= HEADING_SHIPPING_METHOD ?>
-                        </h4>
+                        </h3>
                         <div id="shippingMethod-card-body" class="card-body">
                             <h4><?= $order->info['shipping_method'] ?></h4>
                         </div>
@@ -137,9 +137,9 @@ if ($_SESSION['sendto'] != false) {
 }
 ?>
         <div id="orderComment-card" class="card mb-3">
-            <h4 id="orderComment-card-header" class="card-header">
+            <h2 id="orderComment-card-header" class="card-header h4">
                 <?= HEADING_ORDER_COMMENTS ?>
-            </h4>
+            </h2>
             <div id="orderComment-card-body" class="card-body p-3">
                 <?= (empty($order->info['comments']) ? NO_COMMENTS_TEXT : nl2br(zen_output_string_protected($order->info['comments']), false) . zen_draw_hidden_field('comments', $order->info['comments'])) ?>
 
@@ -150,9 +150,9 @@ if ($_SESSION['sendto'] != false) {
         </div>
 
         <div id="cartContents-card" class="card mb-3">
-            <h4 id="cartContents-card-header" class="card-header">
+            <h2 id="cartContents-card-header" class="card-header h4">
                 <?= HEADING_PRODUCTS ?>
-            </h4>
+            </h2>
             <div id="cartContents-card-body" class="card-body p-3">
 <?php
 if ($flagAnyOutOfStock) {

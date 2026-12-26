@@ -23,7 +23,7 @@
 
 <!--bof general newsletter card-->
     <div id="generalNewsletter-card" class="card mb-3">
-        <h4 id="generalNewsletter-card-header" class="card-header"><?php echo MY_NEWSLETTERS_GENERAL_NEWSLETTER; ?></h4>
+        <h2 id="generalNewsletter-card-header" class="card-header h4"><?php echo MY_NEWSLETTERS_GENERAL_NEWSLETTER; ?></h2>
         <div id="generalNewsletter-card-body" class="card-body p-3">
             <div class="custom-control custom-checkbox">
                 <?php echo zen_draw_checkbox_field('newsletter_general', '1', ($newsletter->fields['customers_newsletter'] === '1'), 'id="newsletter"'); ?>

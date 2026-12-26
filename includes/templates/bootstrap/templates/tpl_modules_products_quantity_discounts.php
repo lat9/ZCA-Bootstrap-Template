@@ -66,9 +66,12 @@
 <?php
   // Each quantity is the column heading for the price below it.
   $discount_tax_rate = zen_get_tax_rate($products_tax_class_id);
-  $discount_cells = array_merge([['show_qty' => $show_qty, 'discounted_price' => $show_price]], $quantityDiscounts);
-  $cells_per_row = ($discount_col_cnt > 0) ? min($discount_col_cnt + 1, count($discount_cells)) : count($discount_cells);
-  foreach (array_chunk($discount_cells, $cells_per_row) as $discount_row) {
+  // Each row has at most $discount_col_cnt discounts; the first row also has the base price.
+  $discounts_per_row = ($discount_col_cnt > 0) ? $discount_col_cnt : max(1, count($quantityDiscounts));
+  $discount_rows = array_chunk($quantityDiscounts, $discounts_per_row) ?: [[]];
+  array_unshift($discount_rows[0], ['show_qty' => $show_qty, 'discounted_price' => $show_price]);
+  $cells_per_row = count($discount_rows[0]);
+  foreach ($discount_rows as $discount_row) {
     $empty_cells = $cells_per_row - count($discount_row);
 ?>
     <tbody>

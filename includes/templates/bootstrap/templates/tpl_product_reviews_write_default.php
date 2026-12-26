@@ -49,9 +49,9 @@ if (!empty($products_model)) {
 <!--bof Product Price block -->
             <div id="productsPriceTop-card" class="card mb-3">
                 <div id="productsPriceTop-card-body" class="card-body p-3">
-                    <h2 id="productsPriceTop-productPriceTopPrice" class="productPriceTopPrice">
+                    <div id="productsPriceTop-productPriceTopPrice" class="productPriceTopPrice h2">
                         <?= $products_price ?>
-                    </h2>
+                    </div>
                 </div>
             </div>
 <!--eof Product Price block -->

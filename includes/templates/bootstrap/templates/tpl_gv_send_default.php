@@ -55,7 +55,7 @@ if ($action === 'doneprocess') {
                 <div id="confirmationMessage-card" class="card mb-3">
                     <div id="confirmationMessage-card-body" class="card-body p-3"> 
                         <div id="confirmationMessage-content" class="content">
-                            <?= sprintf(MAIN_MESSAGE, $currencies->format($currencies->normalizeValue($_POST['amount']), false), $to_name, $_POST['email']) ?>
+                            <?= sprintf(MAIN_MESSAGE, $currencies->format($currencies->normalizeValue($_POST['amount']), false), $to_name, zen_output_string_protected($_POST['email'])) ?>
                         </div>
                         <div id="confirmationMessage-content-one" class="content">
                             <?= sprintf(SECONDARY_MESSAGE, $to_name, $currencies->format($currencies->normalizeValue($_POST['amount']), false), $send_name) ?>

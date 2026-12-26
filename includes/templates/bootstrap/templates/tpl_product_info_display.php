@@ -199,7 +199,7 @@ if ($pr_attr->fields['total'] > 0) {
             <!--bof products price top card-->
             <div id="productsPriceTop-card" class="card mb-3">
                 <div id="productsPriceTop-card-body" class="card-body p-3">
-                    <h2 id="productsPriceTop-productPriceTopPrice" class="productPriceTopPrice">
+                    <div id="productsPriceTop-productPriceTopPrice" class="productPriceTopPrice h2">
   <?php
 // base price
         echo
@@ -207,7 +207,7 @@ if ($pr_attr->fields['total'] > 0) {
             ((zen_has_product_attributes_values((int)$_GET['products_id']) && $flag_show_product_info_starting_at == 1) ? TEXT_BASE_PRICE : '') .
             zen_get_products_display_price((int)$_GET['products_id']);
 ?>
-                    </h2>
+                    </div>
                 </div>
             </div>
             <!--eof products price top card-->
@@ -249,11 +249,11 @@ if ($display_price_bottom === true) {
             <!--bof products price bottom card-->
             <div id="productsPriceBottom-card" class="card mb-3">
                 <div id="productsPriceBottom-card-body" class="card-body p-3">
-                    <h2 id="productsPriceBottom-productPriceBottomPrice" class="productPriceBottomPrice">
+                    <div id="productsPriceBottom-productPriceBottomPrice" class="productPriceBottomPrice h2">
                         <?= $one_time .
                             (($flag_show_product_info_starting_at === '1' && zen_has_product_attributes_values((int)$_GET['products_id'])) ? TEXT_BASE_PRICE : '') .
                             zen_get_products_display_price((int)$_GET['products_id']) ?>
-                    </h2>
+                    </div>
                 </div>
             </div>
             <!--eof products price bottom card-->

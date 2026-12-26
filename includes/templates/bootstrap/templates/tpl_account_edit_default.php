@@ -24,7 +24,7 @@ if ($messageStack->size('account_edit') > 0){
 ?>
 <!--bof my account information card-->
     <div id="myAccountInfo-card" class="card mb-3">
-        <div id="myAccountInfo-card-header" class="card-header"><?= '<h2>' . HEADING_TITLE . '</h2>' ?></div>
+        <div id="myAccountInfo-card-header" class="card-header"><?= '<h1 class="h2">' . HEADING_TITLE . '</h1>' ?></div>
         <div id="myAccountInfo-card-body" class="card-body p-3">
             <div class="required-info text-right"><?= FORM_REQUIRED_INFORMATION ?></div>
 <?php
@@ -94,7 +94,7 @@ if (zen_config('CUSTOMERS_REFERRAL_STATUS') === '2' && $customers_referral != ''
 
 <!--bof newsletter and email details card-->
     <div id="details-card" class="card mb-3">
-        <h4 id="details-card-header" class="card-header"><?= ENTRY_EMAIL_PREFERENCE ?></h4>
+        <h2 id="details-card-header" class="card-header h4"><?= ENTRY_EMAIL_PREFERENCE ?></h2>
         <div id="details-card-body" class="card-body p-3">
             <div class="custom-control custom-radio custom-control-inline">
                 <?= zen_draw_radio_field('email_format', 'HTML', $email_pref_html,'id="email-format-html"') . '<label class="custom-control-label" for="email-format-html">' . ENTRY_EMAIL_HTML_DISPLAY . '</label>' ?> 

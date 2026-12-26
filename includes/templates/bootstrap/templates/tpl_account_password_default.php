@@ -18,7 +18,7 @@
     <?php echo zen_draw_form('account_password', zen_href_link(FILENAME_ACCOUNT_PASSWORD, '', 'SSL'), 'post', 'onsubmit="return check_form(account_password);"') . zen_draw_hidden_field('action', 'process'); ?>
 
         <div id="myPassword-card" class="card mb-3">
-            <h4 id="myPassword-card-header" class="card-header"><?php echo HEADING_TITLE; ?></h4>
+            <h1 id="myPassword-card-header" class="card-header h4"><?php echo HEADING_TITLE; ?></h1>
             <div d="myPassword-card-body" class="card-body p-3">
                 <div class="required-info text-right"><?php echo FORM_REQUIRED_INFORMATION; ?></div>
 <?php
