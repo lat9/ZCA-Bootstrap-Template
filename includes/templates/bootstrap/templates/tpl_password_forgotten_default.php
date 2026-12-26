@@ -21,7 +21,7 @@ if ($messageStack->size('password_forgotten') > 0) {
         <div id="passwordForgottenDefault-content" class="content mb-3"><?php echo TEXT_MAIN; ?></div>
 
         <div id="passwordForgottenDefault-card" class="card mb-3">
-            <h4 id="passwordForgottenDefault-card-header" class="card-header"><?php echo HEADING_TITLE; ?></h4>
+            <h1 id="passwordForgottenDefault-card-header" class="card-header h4"><?php echo HEADING_TITLE; ?></h1>
             <div id="passwordForgottenDefault-card-body" class="card-body p-3">
                 <div id="passwordForgottenDefault-required-info" class="required-info text-right"><?php echo FORM_REQUIRED_INFORMATION; ?></div>
 

@@ -21,7 +21,7 @@
 <div id="<?php echo str_replace('_', '-', $box_id ) . '-singleBoxCard'; ?>" class="singleBoxCard card mb-3">
     
 
-<h4 id="<?php echo str_replace('_', '-', $box_id) . '-singleBoxHeading'; ?>" class="singleBoxHeading card-header"><?php echo $title; ?></h4>
+<h2 id="<?php echo str_replace('_', '-', $box_id) . '-singleBoxHeading'; ?>" class="singleBoxHeading card-header h4"><?php echo $title; ?></h2>
 
 <?php echo $content; ?>
 

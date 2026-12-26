@@ -47,7 +47,7 @@ if (($_GET['action'] ?? false) === 'success') {
 ?>
     <?= zen_draw_form('contact_us', zen_href_link(FILENAME_CONTACT_US, 'action=send', 'SSL')) ?>
     <div id="contactUs-card" class="card">
-        <h2 id="contactUs-card-header" class="card-header"><?= HEADING_TITLE ?></h2>
+        <h1 id="contactUs-card-header" class="card-header h2"><?= HEADING_TITLE ?></h1>
         <div id="contactUs-card-body" class="card-body">
             <div id="contactUs-required-info" class="required-info text-right my-3"><?= FORM_REQUIRED_INFORMATION ?></div>
 <?php

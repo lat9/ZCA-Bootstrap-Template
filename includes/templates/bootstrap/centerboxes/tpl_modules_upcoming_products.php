@@ -14,7 +14,7 @@
 <!-- bof: upcoming_products -->
 
 <div id="upcomingProducts-centerBoxContents" class="card mb-3 text-center">
-<h4 id="upcomingProducts-centerBoxHeading" class="centerBoxHeading card-header"><?php echo TABLE_HEADING_UPCOMING_PRODUCTS; ?></h4>
+<h2 id="upcomingProducts-centerBoxHeading" class="centerBoxHeading card-header h4"><?php echo TABLE_HEADING_UPCOMING_PRODUCTS; ?></h2>
 <div id="upcomingProducts-card-body" class="card-body p-3 text-center">
 
    <div class="table-responsive">

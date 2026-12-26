@@ -36,7 +36,7 @@ if ($messageStack->size('search') > 0) {
 }
 ?>
         <div id="searchTerms-card" class="card mb-3">
-            <h4 id="searchTerms-card-header" class="card-header"><?php echo HEADING_SEARCH_CRITERIA; ?></h4>
+            <h2 id="searchTerms-card-header" class="card-header h4"><?php echo HEADING_SEARCH_CRITERIA; ?></h2>
             <div id="searchTerms-card-body" class="card-body">
                 <?php echo zen_draw_input_field('keyword', $sData['keyword'], 'placeholder="' . KEYWORD_FORMAT_STRING . '" autofocus aria-label="' . KEYWORD_FORMAT_STRING . '"'); ?>
 
@@ -47,7 +47,7 @@ if ($messageStack->size('search') > 0) {
         </div>
 
         <div id="limitToCategory-card" class="card mb-3">
-            <h4 id="limitToCategory-card-header" class="card-header"><?php echo ENTRY_CATEGORIES; ?></h4>
+            <h2 id="limitToCategory-card-header" class="card-header h4"><?php echo ENTRY_CATEGORIES; ?></h2>
             <div id="limitToCategory-card-body" class="card-body">
                 <?php echo zen_draw_pull_down_menu('categories_id', zen_get_categories([['id' => '', 'text' => TEXT_ALL_CATEGORIES]], '0' ,'', '1'), $sData['categories_id'], 'id="searchCategoryId" aria-label="' . PLEASE_SELECT . '"'); ?>
 
@@ -60,7 +60,7 @@ if ($messageStack->size('search') > 0) {
 if (empty($skip_manufacturers)) {
 ?>
         <div id="limitToManufacturer-card" class="card mb-3">
-            <h4 id="limitToManufacturer-card-header" class="card-header"><?php echo ENTRY_MANUFACTURERS; ?></h4>
+            <h2 id="limitToManufacturer-card-header" class="card-header h4"><?php echo ENTRY_MANUFACTURERS; ?></h2>
             <div id="limitToManufacturer-card-body" class="card-body">
                 <?php echo zen_draw_pull_down_menu('manufacturers_id', zen_get_manufacturers([['id' => '', 'text' => TEXT_ALL_MANUFACTURERS]], PRODUCTS_MANUFACTURERS_STATUS), $sData['manufacturers_id'], 'id="searchMfgId" aria-label="' . PLEASE_SELECT . '"'); ?>
             </div>
@@ -69,7 +69,7 @@ if (empty($skip_manufacturers)) {
 }
 ?>
         <div id="priceRange-card" class="card mb-3">
-            <h4 id="priceRange-card-header" class="card-header"><?php echo ENTRY_PRICE_RANGE; ?></h4>
+            <h2 id="priceRange-card-header" class="card-header h4"><?php echo ENTRY_PRICE_RANGE; ?></h2>
             <div id="priceRange-card-body" class="card-body">
                 <label class="inputLabel" for="entryPriceFrom" id="entryPriceFromLabel"><?php echo ENTRY_PRICE_FROM; ?></label>
                 <?php echo zen_draw_input_field('pfrom', $sData['pfrom'], 'id="entryPriceFrom" inputmode="decimal"'); ?>
@@ -81,7 +81,7 @@ if (empty($skip_manufacturers)) {
         </div>
 
         <div id="dateAdded-card" class="card mb-3">
-            <h4 id="dateAdded-card-header" class="card-header"><?php echo ENTRY_DATE_RANGE; ?></h4>
+            <h2 id="dateAdded-card-header" class="card-header h4"><?php echo ENTRY_DATE_RANGE; ?></h2>
             <div id="dateAdded-card-body" class="card-body">
                 <label class="inputLabel" for="entryDateFrom" id="eentryDateFromLabel"><?php echo ENTRY_DATE_FROM; ?></label>
                 <?php echo zen_draw_input_field('dfrom', $sData['dfrom'], 'placeholder="' . DOB_FORMAT_STRING . '" onfocus="RemoveFormatString(this, \'' . DOB_FORMAT_STRING . '\')" id="entryDateFrom"'); ?>

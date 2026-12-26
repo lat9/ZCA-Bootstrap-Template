@@ -15,7 +15,7 @@
 <div id="gvSendDefault" class="centerColumn">
     <h1 id="gvSendDefault-pageHeading" class="pageHeading"><?= HEADING_TITLE ?></h1>
     <div id="giftCertificateAccount-card" class="card mb-3">
-        <h4 id="giftCertificateAccount-card-header" class="card-header"><?= TEXT_AVAILABLE_BALANCE ?></h4>
+        <h2 id="giftCertificateAccount-card-header" class="card-header h4"><?= TEXT_AVAILABLE_BALANCE ?></h2>
         <div id="giftCertificateAccount-card-body" class="card-body p-3">
             <?= TEXT_BALANCE_IS . $gv_current_balance ?>
 <?php
@@ -37,7 +37,7 @@ if ($gv_result->fields['amount'] > 0 && $action === 'doneprocess') {
 if ($action === 'doneprocess') {
 ?>
     <div id="giftCertificateSent-card" class="card mb-3">
-        <h4 id="giftCertificateSent-card-header" class="card-header"><?= HEADING_TITLE_COMPLETED ?></h4>
+        <h2 id="giftCertificateSent-card-header" class="card-header h4"><?= HEADING_TITLE_COMPLETED ?></h2>
         <div id="giftCertificateSent-card-body" class="card-body p-3">   
             <div id="giftCertificateSent-content" class="content"><?= TEXT_SUCCESS ?></div>
             <div id="giftCertificateSent-btn-toolbar" class="btn-toolbar justify-content-end my-3" role="toolbar">
@@ -49,7 +49,7 @@ if ($action === 'doneprocess') {
 } elseif ($action === 'send' && $error === false) {
 ?>
     <div id="giftCertificateConfirmation-card" class="card mb-3">
-        <h4 id="giftCertificateConfirmation-card-header" class="card-header"><?= HEADING_TITLE_CONFIRM_SEND ?></h4>
+        <h2 id="giftCertificateConfirmation-card-header" class="card-header h4"><?= HEADING_TITLE_CONFIRM_SEND ?></h2>
         <div id="giftCertificateConfirmation-card-body" class="card-body p-3"> 
             <?= zen_draw_form('gv_send_process', zen_href_link(FILENAME_GV_SEND, 'action=process', 'SSL', false)) ?>
                 <div id="confirmationMessage-card" class="card mb-3">
@@ -88,7 +88,7 @@ if ($action === 'doneprocess') {
 } else {
 ?>
     <div id="sendGiftCertificate-card" class="card mb-3">
-        <h4 id="sendGiftCertificate-card-header" class="card-header"><?= HEADING_TITLE ?></h4>
+        <h2 id="sendGiftCertificate-card-header" class="card-header h4"><?= HEADING_TITLE ?></h2>
         <div id="sendGiftCertificate-card-body" class="card-body p-3">   
 <?php
     if ($messageStack->size('gv_send') > 0) {
