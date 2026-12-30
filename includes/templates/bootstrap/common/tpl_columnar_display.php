@@ -51,8 +51,8 @@ if (is_array($list_box_contents)) {
             }
 
             $c_params = '';
-            if (isset($colt['params'])) {
-                $c_params .= ' ' . (string)$col_element['params'];
+            if (isset($col['params'])) {
+                $c_params .= ' ' . (string)$col['params'];
             }
             if (isset($col['text'])) {
 ?>
