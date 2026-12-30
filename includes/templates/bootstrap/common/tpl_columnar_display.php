@@ -2,7 +2,7 @@
 /**
  * Common Template - tpl_columnar_display.php
  *
- * BOOTSTRAP v3.6.4
+ * BOOTSTRAP v3.8.2
  *
  * This file is used for generating columnar output where needed, based on the supplied array of table-cell contents.
  *
@@ -39,28 +39,28 @@ if (is_array($list_box_contents)) {
 ?>
         <div <?= $r_params ?>>
 <?php
-        foreach ($cols as $col) {
-            if ($cols === 'params') {
+        foreach ($cols as $col_element) {
+            if ($col_element === 'params') {
                 continue; // a $cols index named 'params' is only display-instructions ($r_params above) for the row, no data, so skip this iteration
             }
 
-            if (!empty($col['wrap_with_classes'])) {
+            if (!empty($col_element['wrap_with_classes'])) {
 ?>
-            <div class="<?= $col['wrap_with_classes'] ?>">
+            <div class="<?= $col_element['wrap_with_classes'] ?>">
 <?php
             }
 
             $c_params = '';
-            if (isset($col['params'])) {
-                $c_params .= ' ' . (string)$col['params'];
+            if (isset($col_element['params'])) {
+                $c_params .= ' ' . (string)$col_element['params'];
             }
-            if (isset($col['text'])) {
+            if (isset($col_element['text'])) {
 ?>
-                <div<?= $c_params ?>><?= $col['text'] ?></div>
+                <div<?= $c_params ?>><?= $col_element['text'] ?></div>
 <?php
             }
 
-            if (!empty($col['wrap_with_classes'])) {
+            if (!empty($col_element['wrap_with_classes'])) {
 ?>
             </div>
 <?php
