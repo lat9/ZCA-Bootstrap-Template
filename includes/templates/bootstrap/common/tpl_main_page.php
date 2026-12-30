@@ -2,7 +2,7 @@
 /**
  * Common Template - tpl_main_page.php
  * 
- * BOOTSTRAP v3.8.0
+ * BOOTSTRAP v3.8.2
  *
  * Governs the overall layout of an entire page
  * Normally consisting of a header, left side column. center column. right side column and footer
@@ -176,7 +176,7 @@ if (empty($flag_disable_left)) {
 <?php
 }
 ?>
-        <div class="col-12 col-lg-<?=  $center_column_width ?>">
+        <div class="col-12 col-lg-<?=  $center_column_width ?>" role="main">
 <?php
 if (!$breadcrumb->isEmpty() && in_array($tplSetting->DEFINE_BREADCRUMB_STATUS, ['1', '2'], true) && !$this_is_home_page) {
 ?>
