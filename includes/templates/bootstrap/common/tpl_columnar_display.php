@@ -39,28 +39,28 @@ if (is_array($list_box_contents)) {
 ?>
         <div <?= $r_params ?>>
 <?php
-        foreach ($cols as $col_element) {
-            if ($col_element === 'params') {
+        foreach ($cols as $col_key => $col) {
+            if ($col_key === 'params') {
                 continue; // a $cols index named 'params' is only display-instructions ($r_params above) for the row, no data, so skip this iteration
             }
 
-            if (!empty($col_element['wrap_with_classes'])) {
+            if (!empty($col['wrap_with_classes'])) {
 ?>
-            <div class="<?= $col_element['wrap_with_classes'] ?>">
+            <div class="<?= $col['wrap_with_classes'] ?>">
 <?php
             }
 
             $c_params = '';
-            if (isset($col_element['params'])) {
+            if (isset($colt['params'])) {
                 $c_params .= ' ' . (string)$col_element['params'];
             }
-            if (isset($col_element['text'])) {
+            if (isset($col['text'])) {
 ?>
-                <div<?= $c_params ?>><?= $col_element['text'] ?></div>
+                <div<?= $c_params ?>><?= $col['text'] ?></div>
 <?php
             }
 
-            if (!empty($col_element['wrap_with_classes'])) {
+            if (!empty($col['wrap_with_classes'])) {
 ?>
             </div>
 <?php
