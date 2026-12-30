@@ -108,8 +108,8 @@ if ($tplSetting->USE_SPLIT_LOGIN_MODE === 'True' || $ec_button_enabled) {
 
                 <?= zen_draw_hidden_field('securityToken', $_SESSION['securityToken']) ?>
 
-                <div id="loginDefault-btn-toolbar" class="btn-toolbar justify-content-between" role="toolbar">
-                <?= '<a href="' . zen_href_link(FILENAME_PASSWORD_FORGOTTEN, '', 'SSL') . '">' . TEXT_PASSWORD_FORGOTTEN . '</a>' . zen_image_submit(BUTTON_IMAGE_LOGIN, BUTTON_LOGIN_ALT) ?>
+                <div id="loginDefault-btn-toolbar" class="btn-toolbar justify-content-between pt-3" role="toolbar">
+                    <?= '<a href="' . zen_href_link(FILENAME_PASSWORD_FORGOTTEN, '', 'SSL') . '"><b>' . TEXT_PASSWORD_FORGOTTEN . '</b></a>' . zen_image_submit(BUTTON_IMAGE_LOGIN, BUTTON_LOGIN_ALT) ?>
                 </div>
 
             <?= '</form>' ?>
