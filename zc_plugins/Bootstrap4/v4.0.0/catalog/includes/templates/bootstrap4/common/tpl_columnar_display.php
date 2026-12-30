@@ -2,7 +2,7 @@
 /**
  * Common Template - tpl_columnar_display.php
  *
- * BOOTSTRAP v3.6.4
+ * BOOTSTRAP v3.8.2
  *
  * This file is used for generating columnar output where needed, based on the supplied array of table-cell contents.
  *
@@ -39,8 +39,8 @@ if (is_array($list_box_contents)) {
 ?>
         <div <?= $r_params ?>>
 <?php
-        foreach ($cols as $col) {
-            if ($cols === 'params') {
+        foreach ($cols as $col_key => $col) {
+            if ($col_key === 'params') {
                 continue; // a $cols index named 'params' is only display-instructions ($r_params above) for the row, no data, so skip this iteration
             }
 
