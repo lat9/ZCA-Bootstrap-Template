@@ -2,7 +2,7 @@
 /**
  * Page Template
  * 
- * BOOTSTRAP v3.8.0
+ * BOOTSTRAP v3.8.2
  *
  * @copyright Copyright 2003-2020 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
@@ -34,8 +34,8 @@ if ($tplSetting->USE_SPLIT_LOGIN_MODE === 'True' || $ec_button_enabled) {
                 <label class="inputLabel" for="login-password"><?= ENTRY_PASSWORD ?></label>
                 <?= zen_draw_password_field('password', '', 'size="18" id="login-password" autocomplete="current-password" class="mb-2" placeholder="' . ENTRY_REQUIRED_SYMBOL . '"' . ((int)zen_config('ENTRY_PASSWORD_MIN_LENGTH') > 0 ? ' required' : '')) ?>
 
-                <div id="returningCustomers-btn-toolbar" class="btn-toolbar justify-content-between" role="toolbar">
-                <?= '<a href="' . zen_href_link(FILENAME_PASSWORD_FORGOTTEN, '', 'SSL') . '">' . TEXT_PASSWORD_FORGOTTEN . '</a>' . zen_image_submit(BUTTON_IMAGE_LOGIN, BUTTON_LOGIN_ALT) ?>
+                <div id="returningCustomers-btn-toolbar" class="btn-toolbar justify-content-between pt-3" role="toolbar">
+                    <?= '<a href="' . zen_href_link(FILENAME_PASSWORD_FORGOTTEN, '', 'SSL') . '"><b>' . TEXT_PASSWORD_FORGOTTEN . '</b></a>' . zen_image_submit(BUTTON_IMAGE_LOGIN, BUTTON_LOGIN_ALT) ?>
                 </div>
             <?= '</form>' ?>
         </div>
@@ -108,8 +108,8 @@ if ($tplSetting->USE_SPLIT_LOGIN_MODE === 'True' || $ec_button_enabled) {
 
                 <?= zen_draw_hidden_field('securityToken', $_SESSION['securityToken']) ?>
 
-                <div id="loginDefault-btn-toolbar" class="btn-toolbar justify-content-between" role="toolbar">
-                <?= '<a href="' . zen_href_link(FILENAME_PASSWORD_FORGOTTEN, '', 'SSL') . '">' . TEXT_PASSWORD_FORGOTTEN . '</a>' . zen_image_submit(BUTTON_IMAGE_LOGIN, BUTTON_LOGIN_ALT) ?>
+                <div id="loginDefault-btn-toolbar" class="btn-toolbar justify-content-between pt-3" role="toolbar">
+                    <?= '<a href="' . zen_href_link(FILENAME_PASSWORD_FORGOTTEN, '', 'SSL') . '"><b>' . TEXT_PASSWORD_FORGOTTEN . '</b></a>' . zen_image_submit(BUTTON_IMAGE_LOGIN, BUTTON_LOGIN_ALT) ?>
                 </div>
 
             <?= '</form>' ?>
