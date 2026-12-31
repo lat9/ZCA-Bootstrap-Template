@@ -16,9 +16,9 @@ require DIR_WS_MODULES . zen_get_module_directory('send_or_spend.php');
 ?>
 <!--bof send or spend card-->
 <div id="sendOrSpend-card" class="card mb-3">
-    <h4 id="sendOrSpend-card-header" class="card-header">
+    <h2 id="sendOrSpend-card-header" class="card-header h4">
         <?php echo BOX_HEADING_GIFT_VOUCHER; ?>
-    </h4>
+    </h2>
     <div id="sendOrSpend-card-body" class="card-body p-3">
         <p id="paragraph" class="content">
             <?php echo TEXT_SEND_OR_SPEND; ?>

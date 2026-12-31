@@ -22,7 +22,7 @@ if ($messageStack->size('create_account') > 0) {
 if (zen_config('DISPLAY_PRIVACY_CONDITIONS') === 'true') {
 ?>
     <div id="privacyStatement-card" class="card mb-3">
-        <h4 id="privacyStatement-card-header" class="card-header"><?= TABLE_HEADING_PRIVACY_CONDITIONS ?></h4>
+        <h2 id="privacyStatement-card-header" class="card-header h4"><?= TABLE_HEADING_PRIVACY_CONDITIONS ?></h2>
         <div id="privacyStatement-card-body" class="card-body p-3">
             <div id="privacyStatement-content" class="content"><?= TEXT_PRIVACY_CONDITIONS_DESCRIPTION ?></div>
 
@@ -38,7 +38,7 @@ if (zen_config('DISPLAY_PRIVACY_CONDITIONS') === 'true') {
 if (zen_config('ACCOUNT_COMPANY') === 'true') {
 ?>
     <div id="companyDetails-card" class="card mb-3">
-        <h4 id="companyDetails-card-header" class="card-header"><?= CATEGORY_COMPANY ?></h4>
+        <h2 id="companyDetails-card-header" class="card-header h4"><?= CATEGORY_COMPANY ?></h2>
         <div id="companyDetails-card-body" class="card-body p-3">
             <label class="inputLabel" for="company"><?= ENTRY_COMPANY ?></label>
             <?= zen_draw_input_field('company', '', zen_set_field_length(TABLE_ADDRESS_BOOK, 'entry_company', '40') . ' id="company" autocomplete="organization" placeholder="' . ENTRY_COMPANY_TEXT . '"' . ((int)ENTRY_COMPANY_MIN_LENGTH !== 0 ? ' required' : '')) ?>
@@ -48,7 +48,7 @@ if (zen_config('ACCOUNT_COMPANY') === 'true') {
 }
 ?>
     <div id="addressDetails-card" class="card mb-3">
-        <h4 id="addressDetails-card-header" class="card-header"><?= TABLE_HEADING_ADDRESS_DETAILS ?></h4>
+        <h2 id="addressDetails-card-header" class="card-header h4"><?= TABLE_HEADING_ADDRESS_DETAILS ?></h2>
         <div id="addressDetails-card-body" class="card-body p-3">
 <?php
 if (zen_config('ACCOUNT_GENDER') === 'true') {
@@ -125,7 +125,7 @@ if (zen_config('ACCOUNT_STATE') === 'true') {
     </div>
 
     <div id="contactDetails-card" class="card mb-3">
-        <h4 id="contactDetails-card-header" class="card-header"><?= TABLE_HEADING_PHONE_FAX_DETAILS ?></h4>
+        <h2 id="contactDetails-card-header" class="card-header h4"><?= TABLE_HEADING_PHONE_FAX_DETAILS ?></h2>
         <div id="contactDetails-card-body" class="card-body p-3">
             <label class="inputLabel" for="telephone"><?= ENTRY_TELEPHONE_NUMBER ?></label>
             <?= zen_draw_input_field('telephone', '', zen_set_field_length(TABLE_CUSTOMERS, 'customers_telephone', '40') . ' id="telephone" placeholder="' . ENTRY_TELEPHONE_NUMBER_TEXT . '"' . ((int)zen_config('ENTRY_TELEPHONE_MIN_LENGTH') > 0 ? ' required' : ''), 'tel') ?>
@@ -144,7 +144,7 @@ if (zen_config('ACCOUNT_FAX_NUMBER') === 'true') {
 if (zen_config('ACCOUNT_DOB') === 'true') {
 ?>
     <div id="verifyAge-card" class="card mb-3">
-        <h4 id="verifyAge-card-header" class="card-header"><?= TABLE_HEADING_DATE_OF_BIRTH ?></h4>
+        <h2 id="verifyAge-card-header" class="card-header h4"><?= TABLE_HEADING_DATE_OF_BIRTH ?></h2>
         <div id="verifyAge-card-body" class="card-body p-3">
             <label class="inputLabel" for="dob"><?= ENTRY_DATE_OF_BIRTH ?></label>
             <?= zen_draw_input_field('dob','', zen_set_field_length(TABLE_CUSTOMERS, 'customers_dob', '20') . ' id="dob" placeholder="' . ENTRY_DATE_OF_BIRTH_TEXT . '"' . ((int)zen_config('ENTRY_DOB_MIN_LENGTH') !== 0 ? ' required' : '')) ?>
@@ -155,7 +155,7 @@ if (zen_config('ACCOUNT_DOB') === 'true') {
 }
 ?>
     <div id="loginDetails-card" class="card mb-3">
-        <h4 id="loginDetails-card-header" class="card-header"><?= TABLE_HEADING_LOGIN_DETAILS ?></h4>
+        <h2 id="loginDetails-card-header" class="card-header h4"><?= TABLE_HEADING_LOGIN_DETAILS ?></h2>
         <div id="loginDetails-card-body" class="card-body p-3">
             <label class="inputLabel" for="email-address"><?= ENTRY_EMAIL_ADDRESS ?></label>
             <?= zen_draw_input_field('email_address', '', zen_set_field_length(TABLE_CUSTOMERS, 'customers_email_address', '40') . ' id="email-address" placeholder="' . ENTRY_EMAIL_ADDRESS_TEXT . '"' . ((int)zen_config('ENTRY_EMAIL_ADDRESS_MIN_LENGTH') > 0 ? ' required' : ''), 'email') ?>
@@ -180,7 +180,7 @@ if ($display_nick_field === true) {
     </div>
 
     <div id="newsletterDetails-card" class="card mb-3">
-        <h4 id="newsletterDetails-card-header" class="card-header"><?= ENTRY_EMAIL_PREFERENCE ?></h4>
+        <h2 id="newsletterDetails-card-header" class="card-header h4"><?= ENTRY_EMAIL_PREFERENCE ?></h2>
         <div id="newsletterDetails-card-body" class="card-body p-3">
 <?php
 if (zen_config('ACCOUNT_NEWSLETTER_STATUS') !== '0') {
@@ -203,7 +203,7 @@ if (zen_config('ACCOUNT_NEWSLETTER_STATUS') !== '0') {
 if (zen_config('CUSTOMERS_REFERRAL_STATUS') === '2') {
 ?>
     <div id="ReferredToUs-card" class="card mb-3">
-        <h4 id="ReferredToUs-card" class="card-header"><?= TABLE_HEADING_REFERRAL_DETAILS ?></h4>
+        <h2 id="ReferredToUs-card" class="card-header h4"><?= TABLE_HEADING_REFERRAL_DETAILS ?></h2>
         <div id="ReferredToUs-card" class="card-body p-3">
             <label class="inputLabel" for="customers_referral"><?= ENTRY_CUSTOMERS_REFERRAL ?></label>
             <?= zen_draw_input_field('customers_referral', '', zen_set_field_length(TABLE_CUSTOMERS, 'customers_referral', '15') . ' id="customers_referral"') ?>

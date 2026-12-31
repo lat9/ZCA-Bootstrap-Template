@@ -25,9 +25,9 @@ if ($tplSetting->EZPAGES_SHOW_PREV_NEXT_BUTTONS === '2' && $counter > 1) {
     </div>
 
     <div id="pageDefault-btn-group2" class="btn-group my-3 text-center d-block d-sm-none" role="group">
-        <a href="<?= $prev_link ?>"><span class="btn btn-primary"><?= '<i class="fas fa-angle-left" title="' . BUTTON_PREVIOUS_ALT . '"></i>' ?></span></a>
+        <a href="<?= $prev_link ?>" aria-label="<?= BUTTON_PREVIOUS_ALT ?>"><span class="btn btn-primary"><?= '<i class="fas fa-angle-left" aria-hidden="true" title="' . BUTTON_PREVIOUS_ALT . '"></i>' ?></span></a>
         <?= zen_back_link() . $home_button ?></a>
-        <a href="<?= $next_link ?>"><span class="btn btn-primary"><?= '<i class="fas fa-angle-right" title="' . BUTTON_NEXT_ALT . '"></i>' ?></span></a>
+        <a href="<?= $next_link ?>" aria-label="<?= BUTTON_NEXT_ALT ?>"><span class="btn btn-primary"><?= '<i class="fas fa-angle-right" aria-hidden="true" title="' . BUTTON_NEXT_ALT . '"></i>' ?></span></a>
     </div>
 <?php
 } elseif ($tplSetting->EZPAGES_SHOW_PREV_NEXT_BUTTONS === '1') {

@@ -21,7 +21,7 @@
 
 <!--bof cookie privacy and security card-->
     <div id="cookiePrivacy-card" class="card mb-3">
-        <h4 id="cookiePrivacy-card-header" class="card-header"><?php echo BOX_INFORMATION_HEADING; ?></h4>
+        <h2 id="cookiePrivacy-card-header" class="card-header h4"><?php echo BOX_INFORMATION_HEADING; ?></h2>
         <div id="cookiePrivacy-card-body" class="card-body p-3">
             <p id="paragraph-one" class="content my-3"><?php echo BOX_INFORMATION; ?></p>
             <p id="paragraph-two" class="content my-3"><?php echo TEXT_INFORMATION_2; ?></p>

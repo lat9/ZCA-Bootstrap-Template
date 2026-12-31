@@ -45,7 +45,7 @@ if ($offer_account_creation) {
                         <?= zen_draw_password_field('confirmation', '', 'id="password-confirm" autocomplete="off" placeholder="' . ENTRY_PASSWORD_CONFIRMATION_TEXT . '"') ?>
                     </div>
                 </div>
-                <h3><?= ENTRY_EMAIL_PREFERENCE ?></h3>
+                <h2 class="h3"><?= ENTRY_EMAIL_PREFERENCE ?></h2>
 <?php
     if (zen_config('ACCOUNT_NEWSLETTER_STATUS') !== '0') {
 ?>
@@ -91,5 +91,5 @@ if (($additional_payment_messages ?? '') !== '') {
 <?php
 require $template->get_template_dir('tpl_account_history_info_default.php', DIR_WS_TEMPLATE, $current_page_base, 'templates') . '/tpl_account_history_info_default.php';
 ?>
-    <h3 id="checkoutSuccessThanks" class="text-center"><?= TEXT_THANKS_FOR_SHOPPING ?></h3>
+    <h2 id="checkoutSuccessThanks" class="h3 text-center"><?= TEXT_THANKS_FOR_SHOPPING ?></h2>
 </div>

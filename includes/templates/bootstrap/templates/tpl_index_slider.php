@@ -54,18 +54,24 @@ for ($i = 0, $n = count($bs4_hp_banners), $hp_class = ' class="active"'; $i < $n
 <?php
 $hp_class = 'active';
 foreach ($bs4_hp_banners as $row) {
-    if (empty($row['banners_url'])) {
-        $banner_href = 'javascript:void(0);';
-        $anchor_target = '';
-    } else {
-        $banner_href = $row['banners_url'];
+    // -----
+    // Banner titles describe the slide, so drop the '(image for)' prefix from the alt text.
+    //
+    $banner_image = zen_image(DIR_WS_IMAGES . $row['banners_image'], $row['banners_title'], $tplSetting->BS4_SLIDER_WIDTH, $tplSetting->BS4_SLIDER_HEIGHT, ' class="mx-auto d-block"');
+    if (defined('IMAGE_ALT_PREFIX')) {
+        $banner_image = str_replace('alt="' . IMAGE_ALT_PREFIX . ' ', 'alt="', $banner_image);
+    }
+
+    // -----
+    // Slides without a URL are shown as a plain image instead of a link that goes nowhere.
+    //
+    if (!empty($row['banners_url'])) {
         $anchor_target = ($row['banners_open_new_windows'] === '1') ? ' target="_blank"' : '';
+        $banner_image = '<a href="' . $row['banners_url'] . '"' . $anchor_target . '>' . $banner_image . '</a>';
     }
 ?>
         <div class="carousel-item <?= $hp_class ?>">
-            <a href="<?= $banner_href ?>" <?= $anchor_target ?>>
-                <?= zen_image(DIR_WS_IMAGES . $row['banners_image'], $row['banners_title'], $tplSetting->BS4_SLIDER_WIDTH, $tplSetting->BS4_SLIDER_HEIGHT, ' class="mx-auto d-block"') ?>
-            </a>
+            <?= $banner_image ?>
         </div>
 <?php
     $hp_class = '';

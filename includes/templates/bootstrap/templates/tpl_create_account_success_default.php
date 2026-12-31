@@ -39,9 +39,9 @@ foreach ($addressArray as $addresses) {
 ?>
 <!--bof address book single entries card-->
             <div id="addressBookSingleEntryId<?= $addresses['address_book_id'] ?>-card" class="card mb-3<?= $primary_class ?>">
-                <h4 id="addressBookSingleEntryId<?= $addresses['address_book_id'] ?>-card-header" class="card-header">
+                <h3 id="addressBookSingleEntryId<?= $addresses['address_book_id'] ?>-card-header" class="card-header h4">
                     <?= zen_output_string_protected($addresses['firstname'] . ' ' . $addresses['lastname']) . $primary_address ?>
-                </h4>
+                </h3>
                 <div id="addressBookSingleEntryId<?= $addresses['address_book_id'] ?>-card-body" class="card-body p-3">
                     <address><?= zen_address_format($addresses['format_id'], $addresses['address'], true, ' ', '<br>') ?></address>
 

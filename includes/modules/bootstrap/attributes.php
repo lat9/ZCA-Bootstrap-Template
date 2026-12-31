@@ -636,7 +636,7 @@ foreach ($products_options_names as $next_option_name) {
                         // use text area or input box based on setting of products_options_rows in the products_options table
                         if ($next_option_name['products_options_rows'] > 1) {
                             $tmp_html =
-                                '  <input disabled="disabled" class="form-control" type="text" name="' . $remaining_form_name . '" size="3" maxlength="3" value="' . $next_option_name['products_options_length'] . '"> ' .
+                                '  <input disabled="disabled" aria-label="' . trim(TEXT_MAXIMUM_CHARACTERS_ALLOWED) . '" class="form-control" type="text" name="' . $remaining_form_name . '" size="3" maxlength="3" value="' . $next_option_name['products_options_length'] . '"> ' .
                                 TEXT_MAXIMUM_CHARACTERS_ALLOWED .
                                 '<br>';
                             $tmp_html .=
@@ -656,7 +656,7 @@ foreach ($products_options_names as $next_option_name) {
                 // use text area or input box based on setting of products_options_rows in the products_options table
                 if ($next_option_name['products_options_rows'] > 1) {
                     $tmp_html =
-                        '  <input disabled="disabled" class="form-control" type="text" name="' . $remaining_form_name . '" size="3" maxlength="3" value="' . $next_option_name['products_options_length'] . '"> ' .
+                        '  <input disabled="disabled" aria-label="' . trim(TEXT_MAXIMUM_CHARACTERS_ALLOWED) . '" class="form-control" type="text" name="' . $remaining_form_name . '" size="3" maxlength="3" value="' . $next_option_name['products_options_length'] . '"> ' .
                         TEXT_MAXIMUM_CHARACTERS_ALLOWED .
                         '<br>';
                     $tmp_html .=

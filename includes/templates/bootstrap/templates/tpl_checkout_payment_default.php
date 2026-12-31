@@ -16,7 +16,7 @@
 <?= $payment_modules->javascript_validation() ?>
 <div id="checkoutPayment" class="centerColumn">
     <div class="progress">
-        <div class="progress-bar" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
+        <div class="progress-bar" role="progressbar" aria-labelledby="checkoutPaymentDefault-pageHeading" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">50%</div>
     </div>
 
     <?= zen_draw_form('checkout_payment', zen_href_link(FILENAME_CHECKOUT_CONFIRMATION, '', 'SSL'), 'post') ?>
@@ -41,7 +41,7 @@ if (!$payment_modules->in_special_checkout()) {
         <div class="card-columns">
 
             <div id="billingAddress-card" class="card mb-3">
-                <h4 class="card-header"><?= TITLE_BILLING_ADDRESS ?></h4>
+                <h2 class="card-header h4"><?= TITLE_BILLING_ADDRESS ?></h2>
                 <div class="card-body p-3">
                     <div class="row">
                         <div class="billToAddress col-sm-5">
@@ -69,7 +69,7 @@ if (!$payment_modules->in_special_checkout()) {
 // ** END PAYPAL EXPRESS CHECKOUT ** ?>
 
             <div id="yourTotal-card" class="card mb-3">
-                <h4 class="card-header"><?= TEXT_YOUR_TOTAL ?></h4>
+                <h2 class="card-header h4"><?= TEXT_YOUR_TOTAL ?></h2>
                 <div class="card-body p-3">
 <?php
     if (zen_config('MODULE_ORDER_TOTAL_INSTALLED')) {
@@ -105,7 +105,7 @@ if (!$payment_modules->in_special_checkout()) {
             for ($j = 0, $n2 = (isset($selection[$i]['fields']) ? count($selection[$i]['fields']) : 0); $j < $n2; $j++) {
 ?>
             <div class="card mb-3">
-                <h4 class="card-header"><?= $selection[$i]['module'] ?></h4>
+                <h2 class="card-header h4"><?= $selection[$i]['module'] ?></h2>
                 <div class="card-body p-3">
                     <?= $selection[$i]['redeem_instructions'] ?>
 <?php
@@ -155,7 +155,7 @@ if (!$payment_modules->in_special_checkout()) {
 // ** END PAYPAL EXPRESS CHECKOUT **
 ?>
             <div id="paymentMethod-card" class="card mb-3">
-                <h4 class="card-header"><?= HEADING_PAYMENT_METHOD ?></h4>
+                <h2 class="card-header h4"><?= HEADING_PAYMENT_METHOD ?></h2>
                 <div class="card-body p-3">
 <?php
         if (zen_config('SHOW_ACCEPTED_CREDIT_CARDS') !== '0') {
@@ -261,7 +261,7 @@ if (!$payment_modules->in_special_checkout()) {
       // ** END PAYPAL EXPRESS CHECKOUT **
 ?>
             <div id="orderComments-card" class="card mb-3">
-                <h4 class="card-header"><?= HEADING_ORDER_COMMENTS ?></h4>
+                <h2 class="card-header h4"><?= HEADING_ORDER_COMMENTS ?></h2>
                 <div class="card-body p-3">
                     <?= zen_draw_textarea_field('comments', '45', '3', (isset($comments) ? $comments : ''), 'aria-label="' . HEADING_ORDER_COMMENTS . '"') ?>
                 </div>
@@ -270,7 +270,7 @@ if (!$payment_modules->in_special_checkout()) {
     if (zen_config('DISPLAY_CONDITIONS_ON_CHECKOUT') === 'true') {
 ?>
             <div id="conditions-card" class="card mb-3">
-                <h4 class="card-header"><?= TABLE_HEADING_CONDITIONS ?></h4>
+                <h2 class="card-header h4"><?= TABLE_HEADING_CONDITIONS ?></h2>
                 <div class="card-body p-3">
                     <?= TEXT_CONDITIONS_DESCRIPTION;?>
 

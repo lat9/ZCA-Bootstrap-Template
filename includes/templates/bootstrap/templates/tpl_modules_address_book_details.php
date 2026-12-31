@@ -15,7 +15,7 @@
 ?>
 <!--bof address details card-->
 <div id="addressDetails-card" class="card mb-3">
-    <h4 id="addressDetails-card-header" class="card-header"><?php echo HEADING_TITLE; ?></h4>
+    <h2 id="addressDetails-card-header" class="card-header h4"><?php echo HEADING_TITLE; ?></h2>
     <div id="addressDetails-card-body" class="card-body p-3">
     <?php require $template->get_template_dir('tpl_modules_common_address_format.php', DIR_WS_TEMPLATE, $current_page_base, 'templates') . '/tpl_modules_common_address_format.php'; ?>
     </div>

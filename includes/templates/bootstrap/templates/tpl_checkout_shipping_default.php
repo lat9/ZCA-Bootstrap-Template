@@ -15,12 +15,12 @@
 ?>
 <div id="checkoutShippingDefault" class="centerColumn">
     <div class="progress">
-        <div class="progress-bar" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">25%</div>
+        <div class="progress-bar" role="progressbar" aria-labelledby="checkoutShippingDefault-pageHeading" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">25%</div>
     </div>
 
     <?php echo zen_draw_form('checkout_address', zen_href_link(FILENAME_CHECKOUT_SHIPPING, '', 'SSL')) . zen_draw_hidden_field('action', 'process'); ?>
 
-    <h1 class="pageHeading"><?php echo HEADING_TITLE; ?></h1>
+    <h1 id="checkoutShippingDefault-pageHeading" class="pageHeading"><?php echo HEADING_TITLE; ?></h1>
 
 <?php
 if ($messageStack->size('checkout_shipping') > 0) {

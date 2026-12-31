@@ -27,7 +27,7 @@
   if ($options_comment[$i] != '' and $options_comment_position[$i] == '0') {
 ?>
 
-<h5><?php echo $options_comment[$i]; ?></h5>
+<div class="h5"><?php echo $options_comment[$i]; ?></div>
 <?php
   }
 ?>

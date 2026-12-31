@@ -22,7 +22,7 @@ if ($messageStack->size('addressbook') > 0) {
 }
 ?>
     <div id="primaryAddress-card" class="card mb-3">
-        <h4 id="primaryAddress-card-header" class="card-header"><?= PRIMARY_ADDRESS_TITLE ?></h4>
+        <h2 id="primaryAddress-card-header" class="card-header h4"><?= PRIMARY_ADDRESS_TITLE ?></h2>
         <div id="primaryAddress-card-body" class="card-body p-3">
             <div class="row">
                 <div id="primaryAddress-content" class="content col-5 col-sm-7">
@@ -37,7 +37,7 @@ if ($messageStack->size('addressbook') > 0) {
     </div>
 
     <div id="addressBookEntries-card" class="card mb-3">
-        <h4 id="addressBookEntries-card-header" class="card-header"><?= ADDRESS_BOOK_TITLE ?></h4>
+        <h2 id="addressBookEntries-card-header" class="card-header h4"><?= ADDRESS_BOOK_TITLE ?></h2>
         <div id="addressBookEntries-card-body" class="card-body p-3">
             <div class="required-info text-right"><?= sprintf(TEXT_MAXIMUM_ENTRIES, MAX_ADDRESS_BOOK_ENTRIES) ?></div>
 <?php
@@ -54,9 +54,9 @@ foreach ($addressArray as $addresses) {
     }
 ?>
             <div id="addressBookSingleEntryId<?= $addresses['address_book_id'] ?>-card" class="card mb-3<?= $primary_class ?>">
-                <h4 id="addressBookSingleEntryId<?= $addresses['address_book_id'] ?>-card-header" class="card-header">
+                <h3 id="addressBookSingleEntryId<?= $addresses['address_book_id'] ?>-card-header" class="card-header h4">
                     <?= zen_output_string_protected($addresses['firstname'] . ' ' . $addresses['lastname']) . $primary_address ?>
-                </h4>
+                </h3>
                 <div id="addressBookSingleEntryId<?= $addresses['address_book_id'] ?>-card-body" class="card-body p-3">
                     <address><?= zen_address_format($addresses['format_id'], $addresses['address'], true, ' ', '<br>') ?></address>
                     <div class="btn-toolbar justify-content-between" role="toolbar">

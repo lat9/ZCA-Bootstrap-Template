@@ -48,7 +48,7 @@ if (!empty($products_image)) {
 <!--bof products price card-->
             <div id="productsPriceTop-card" class="card mb-3">
                 <div id="productsPriceTop-card-body" class="card-body p-3">
-                    <h2 id="productsPriceTop-productPriceTopPrice" class="productPriceTopPrice"><?= $products_price ?></h2>
+                    <div id="productsPriceTop-productPriceTopPrice" class="productPriceTopPrice h2"><?= $products_price ?></div>
                 </div>
             </div>
 <!--eof products price card-->
@@ -94,17 +94,17 @@ if ($reviews_split->number_of_rows > 0) {
         </div>
         <div id="productsReview<?= $reviews['id'] ?>-card-body" class="card-body">
             <div id="productsReview<?= $reviews['id'] ?>-rating" class="rating text-center"> 
-                <h3 class="rating"><?= zca_get_rating_stars($reviews['reviewsRating'], 'xs') ?></h3>
+                <div class="rating h3"><?= zca_get_rating_stars($reviews['reviewsRating'], 'xs') ?></div>
             </div>      
             <blockquote class="blockquote mb-3">
                 <div id="productsReview<?= $reviews['id'] ?>-content" class="content">
                     <?= zen_trunc_string(zen_output_string_protected(stripslashes($reviews['reviewsText'])), $tplSetting->MAX_PREVIEW) ?>
                 </div>
-                <footer class="blockquote-footer"><cite title="Source Title"><?= sprintf(TEXT_REVIEW_BY, zen_output_string_protected($reviews['customersName'])) ?></cite></footer>
+                <footer class="blockquote-footer"><cite id="productsReview<?= $reviews['id'] ?>-reviewer"><?= sprintf(TEXT_REVIEW_BY, zen_output_string_protected($reviews['customersName'])) ?></cite></footer>
             </blockquote>
 
             <div id="productsReview<?= $reviews['id'] ?>-readReviews" class="float-right">
-                <?= zca_button_link(zen_href_link(FILENAME_PRODUCT_REVIEWS_INFO, 'products_id=' . (int)$_GET['products_id'] . '&reviews_id=' . $reviews['id']), BUTTON_READ_REVIEWS_ALT, 'button_read_reviews') ?>
+                <?= zca_button_link(zen_href_link(FILENAME_PRODUCT_REVIEWS_INFO, 'products_id=' . (int)$_GET['products_id'] . '&reviews_id=' . $reviews['id']), BUTTON_READ_REVIEWS_ALT, 'button_read_reviews', 'aria-describedby="productsReview' . $reviews['id'] . '-reviewer productsReview' . $reviews['id'] . '-card-header"') ?>
             </div>
         </div>
     </div>

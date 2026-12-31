@@ -15,7 +15,7 @@
 ?>
 <div id="checkoutSuccessDefault" class="centerColumn">
     <div class="progress">
-        <div class="progress-bar" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">100%</div>
+        <div class="progress-bar" role="progressbar" aria-labelledby="checkoutSuccessDefault-pageHeading" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">100%</div>
     </div>
 
     <h1 id="checkoutSuccessDefault-pageHeading" class="pageHeading"><?= HEADING_TITLE ?></h1>
@@ -113,9 +113,9 @@ if ($flag_show_products_notification === true) {
 ?>
 <!--bof product notifications card-->
     <div id="productNotifications-card" class="card mb-3">
-        <h4 id="productNotifications-card-header" class="card-header">
+        <h2 id="productNotifications-card-header" class="card-header h4">
             <?= TEXT_NOTIFY_PRODUCTS ?>
-        </h4>
+        </h2>
         <div id="productNotifications-card-body" class="card-body p-3">
             <?= zen_draw_form('order', zen_href_link(FILENAME_ACCOUNT_NOTIFICATIONS, 'action=notify', 'SSL')) ?>
 <?php
@@ -143,6 +143,6 @@ if ($flag_show_products_notification === true) {
 }
 ?>
     <div id="checkoutSuccessDefault-content-one" class="content text-center">
-        <h3><?= TEXT_THANKS_FOR_SHOPPING ?></h3>
+        <h2 class="h3"><?= TEXT_THANKS_FOR_SHOPPING ?></h2>
     </div>
 </div>

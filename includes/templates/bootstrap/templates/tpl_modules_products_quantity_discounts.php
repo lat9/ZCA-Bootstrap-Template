@@ -21,10 +21,10 @@
 <div id="productsQuantityDiscounts-card" class="card mb-3">
   <div id="productsQuantityDiscounts-card-header" class="card-body">
       
-<div class="table-responsive">
-  <table id="productsQuantityDiscounts-table" class="table table-bordered table-striped">
+<div class="table-responsive" tabindex="0" role="group" aria-labelledby="productsQuantityDiscounts-title">
+  <table id="productsQuantityDiscounts-table" role="presentation" class="table table-bordered table-striped">
     <tr>
-      <td colspan="1" class="text-center">
+      <td id="productsQuantityDiscounts-title" colspan="1" class="text-center">
       <?php echo TEXT_HEADER_DISCOUNTS_OFF; ?>
       </td>
     </tr>
@@ -46,10 +46,9 @@
 <div id="productsQuantityDiscounts-card" class="card mb-3">
   <div id="productsQuantityDiscounts-card-header" class="card-body">
       
-<div class="table-responsive">
+<div class="table-responsive" tabindex="0" role="group" aria-labelledby="productsQuantityDiscounts-title">
   <table id="productsQuantityDiscounts-table" class="table table-bordered table-striped">
-    <tr>
-      <td colspan="<?php echo $columnCount+1; ?>" class="text-center">
+    <caption id="productsQuantityDiscounts-title" class="text-center text-body" style="caption-side: top;">
 <?php
   switch ($products_discount_type) {
     case '1':
@@ -63,40 +62,61 @@
       break;
   }
 ?>
-      </td>
-    </tr>
-
+    </caption>
+<?php
+  // Each quantity is the column heading for the price below it.
+  $discount_tax_rate = zen_get_tax_rate($products_tax_class_id);
+  // Each row has at most $discount_col_cnt discounts; the first row also has the base price.
+  $discounts_per_row = ($discount_col_cnt > 0) ? $discount_col_cnt : max(1, count($quantityDiscounts));
+  $discount_rows = array_chunk($quantityDiscounts, $discounts_per_row) ?: [[]];
+  array_unshift($discount_rows[0], ['show_qty' => $show_qty, 'discounted_price' => $show_price]);
+  $cells_per_row = count($discount_rows[0]);
+  foreach ($discount_rows as $discount_row) {
+    $empty_cells = $cells_per_row - count($discount_row);
+?>
+    <tbody>
     <tr>
-      <td class="text-center"><?php echo $show_qty . '<br>' . $currencies->display_price($show_price, zen_get_tax_rate($products_tax_class_id)); ?></td>
-
 <?php
-  foreach($quantityDiscounts as $key=>$quantityDiscount) {
+    foreach ($discount_row as $discount_cell) {
 ?>
-<td class="text-center"><?php echo $quantityDiscount['show_qty'] . '<br>' . $currencies->display_price($quantityDiscount['discounted_price'], zen_get_tax_rate($products_tax_class_id)); ?></td>
-<?php
-    $disc_cnt++;
-    if ($discount_col_cnt == $disc_cnt && !($key == sizeof($quantityDiscount))) {
-      $disc_cnt=0;
-?>
-  </tr><tr>
+      <th scope="col" class="text-center font-weight-normal"><?php echo $discount_cell['show_qty']; ?></th>
 <?php
     }
+    if ($empty_cells > 0) {
+?>
+      <td colspan="<?php echo $empty_cells; ?>"></td>
+<?php
+    }
+?>
+    </tr>
+    <tr>
+<?php
+    foreach ($discount_row as $discount_cell) {
+?>
+      <td class="text-center"><?php echo $currencies->display_price($discount_cell['discounted_price'], $discount_tax_rate); ?></td>
+<?php
+    }
+    if ($empty_cells > 0) {
+?>
+      <td colspan="<?php echo $empty_cells; ?>"></td>
+<?php
+    }
+?>
+    </tr>
+    </tbody>
+<?php
   }
 ?>
 <?php
-  if ($disc_cnt < $columnCount) {
-?>
-    <td class="text-center" colspan="<?php echo ($columnCount+1 - $disc_cnt)+1; ?>"> &nbsp; </td>
-<?php } ?>
-    </tr>
-<?php
   if (zen_has_product_attributes($products_id_current)) {
 ?>
+    <tfoot>
     <tr>
-      <td colspan="<?php echo $columnCount+1; ?>" class="text-center">
+      <td colspan="<?php echo $cells_per_row; ?>" class="text-center">
         <?php echo TEXT_FOOTER_DISCOUNT_QUANTITIES; ?>
       </td>
     </tr>
+    </tfoot>
 <?php } ?>
   </table>
 </div>

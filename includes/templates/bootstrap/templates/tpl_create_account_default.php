@@ -23,7 +23,7 @@
 
 <!--bof your personal details card-->
 <div id="personalDetails-card" class="card mb-3">
-<h4 id="personalDetails-card-header" class="card-header"><?php echo CATEGORY_PERSONAL; ?></h4>
+<h2 id="personalDetails-card-header" class="card-header h4"><?php echo CATEGORY_PERSONAL; ?></h2>
 
 <div id="personalDetails-card-body" class="card-body p-3">
 
