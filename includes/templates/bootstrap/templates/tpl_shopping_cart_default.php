@@ -66,20 +66,24 @@ if ($flagHasCartContents) {
     } //endif flagAnyOutOfStock 
 ?>
     <div class="table-responsive">
-        <table id="shoppingCartDefault-cartTableDisplay" class="cartTableDisplay table table-bordered table-striped table-sm">
-            <tr>
-                <th scope="col" id="cartTableDisplay-qtyHeading"><?= TABLE_HEADING_QUANTITY ?></th>
-                <th scope="col" class="d-none d-sm-table-cell" id="cartTableDisplay-qtyUpdateHeading"><span aria-label="<?= TEXT_CART_ARIA_HEADING_UPDATE_COLUMN ?>">&nbsp;</span></th>
-                <th scope="col" id="cartTableDisplay-productsHeading"><?= TABLE_HEADING_PRODUCTS ?></th>
-                <th scope="col" id="cartTableDisplay-priceHeading"><?= TABLE_HEADING_PRICE ?></th>
-                <th scope="col" id="cartTableDisplay-totalsHeading"><?= TABLE_HEADING_TOTAL ?></th>
-                <th scope="col" class="d-none d-sm-table-cell" id="cartTableDisplay-removeHeading"><span aria-label="<?= TEXT_CART_ARIA_HEADING_DELETE_COLUMN ?>">&nbsp;</span></th>
+        <table id="shoppingCartDefault-cartTableDisplay" class="cartTableDisplay table table-bordered table-striped table-sm" role="table">
+            <thead role="rowgroup">
+            <tr role="row">
+                <th scope="col" role="columnheader" id="cartTableDisplay-qtyHeading"><?= TABLE_HEADING_QUANTITY ?></th>
+                <th scope="col" role="columnheader" id="cartTableDisplay-qtyUpdateHeading"><span aria-label="<?= TEXT_CART_ARIA_HEADING_UPDATE_COLUMN ?>">&nbsp;</span></th>
+                <th scope="col" role="columnheader" id="cartTableDisplay-productsHeading"><?= TABLE_HEADING_PRODUCTS ?></th>
+                <th scope="col" role="columnheader" id="cartTableDisplay-priceHeading"><?= TABLE_HEADING_PRICE ?></th>
+                <th scope="col" role="columnheader" id="cartTableDisplay-totalsHeading"><?= TABLE_HEADING_TOTAL ?></th>
+                <th scope="col" role="columnheader" id="cartTableDisplay-removeHeading"><span aria-label="<?= TEXT_CART_ARIA_HEADING_DELETE_COLUMN ?>">&nbsp;</span></th>
             </tr>
+            </thead>
+            <tbody role="rowgroup">
 <?php
     foreach ($productArray as $product) {
 ?>
-            <tr>
-                <td class="qtyCell text-center pb-4">
+            <tr class="cart-product-row" role="row">
+                <td class="qtyCell text-md-center pb-md-4" role="cell">
+                    <span class="d-md-none mr-1" aria-hidden="true"><?= TABLE_HEADING_QUANTITY ?></span>
                     <?php
         if ($product['flagShowFixedQuantity']) {
             echo $product['showFixedQuantityAmount'] . ' ' . $product['flagStockCheck'] . ' ' . $product['showMinUnits'];
@@ -88,57 +92,48 @@ if ($flagHasCartContents) {
         }
 ?>
 
-                    <div class="d-sm-none mt-1">
-<?php
-        if ($product['buttonDelete']) {
-?>
-                    <a href="<?= zen_href_link(FILENAME_SHOPPING_CART, 'action=remove_product&product_id=' . $product['id']) ?>" class="btn btn-sm mt-1" aria-label="<?= ICON_TRASH_ALT ?>" title="<?= ICON_TRASH_ALT ?>"><i aria-hidden="true" class="fas fa-sm fa-trash-alt"></i></a>
-<?php
-        }
-        if ($product['checkBoxDelete'] ) {
-            $checkbox_field = zen_draw_checkbox_field('cart_delete[]', $product['id'], false, 'id="del-r-' . $product['id'] . '"');
-            $checkbox_field = str_replace('custom-control-input', 'form-check-input', $checkbox_field);
-?>
-                    <div class="form-check mt-1">
-                        <?= $checkbox_field ?>
-                        <label class="form-check-label sr-only" for="del-r-<?= $product['id'] ?>"><?= ARIA_DELETE_ITEM_FROM_CART ?></label>
-                    </div>
-<?php
-        }
-?>
-                    </div>
                 </td>
 
-                <td class="qtyUpdateCell text-center d-none d-sm-table-cell"><?= (!empty($product['buttonUpdate'])) ? $product['buttonUpdate'] : '' ?></td>
+                <td class="qtyUpdateCell text-center" role="cell"><?= (!empty($product['buttonUpdate'])) ? $product['buttonUpdate'] : '' ?></td>
 
-                <td class="productsCell">
-                    <a href="<?= $product['linkProductsName'] ?>">
-                        <span class="d-none d-sm-block float-left mr-3"><?= $product['productsImage'] ?></span>
-                        <?= $product['productsName'] . ' ' . $product['flagStockCheck'] ?>
-                    </a>
+                <td class="productsCell" role="cell">
+                    <div class="d-flex align-items-start">
+                        <div class="cartProductDetails flex-grow-1 text-break">
+                            <a href="<?= $product['linkProductsName'] ?>">
+                                <?= $product['productsName'] . ' ' . $product['flagStockCheck'] ?>
+                            </a>
 
 <?php
         echo $product['attributeHiddenField'];
         if (isset($product['attributes']) && is_array($product['attributes'])) {
 ?>
-                    <div class="productsCell-attributes">
-                        <ul>
+                            <div class="productsCell-attributes">
+                                <ul>
 <?php
             foreach ($product['attributes'] as $option => $value) {
 ?>
-                            <li><?= $value['products_options_name'] . TEXT_OPTION_DIVIDER . nl2br($value['products_options_values_name'], false) ?></li>
+                                    <li><?= $value['products_options_name'] . TEXT_OPTION_DIVIDER . nl2br($value['products_options_values_name'], false) ?></li>
 <?php
             }
 ?>
-                        </ul>
-                    </div>
+                                </ul>
+                            </div>
 <?php
         }
 ?>
+                        </div>
+<?php
+        if (!empty($product['productsImage'])) {
+?>
+                        <a href="<?= $product['linkProductsName'] ?>" class="cartProductImage flex-shrink-0 ml-3"><?= $product['productsImage'] ?></a>
+<?php
+        }
+?>
+                    </div>
                 </td>
-                <td class="priceCell"><?= $product['productsPriceEach'] ?></td>
-                <td class="totalsCell"><?= $product['productsPrice'] ?></td>
-                <td class="removeCell text-center d-none d-sm-table-cell">
+                <td class="priceCell" role="cell"><span class="d-md-none mr-1" aria-hidden="true"><?= TABLE_HEADING_PRICE ?>:</span> <?= $product['productsPriceEach'] ?></td>
+                <td class="totalsCell" role="cell"><span class="d-md-none mr-1" aria-hidden="true"><?= TABLE_HEADING_TOTAL ?>:</span> <?= $product['productsPrice'] ?></td>
+                <td class="removeCell text-center" role="cell">
 <?php
         if ($product['buttonDelete']) {
 ?>
@@ -161,8 +156,8 @@ if ($flagHasCartContents) {
 <?php
     } // end foreach ($productArray as $product)
 ?>
-            <tr>
-                <td colspan="1">
+            <tr class="cart-summary-row" role="row">
+                <td colspan="1" role="cell">
 
 <?php
     // show update cart button
@@ -175,10 +170,11 @@ if ($flagHasCartContents) {
     }
 ?>
                 </td>
-                <td colspan="5">
+                <td colspan="5" role="cell">
                     <div id="cartTotal" class="text-right font-weight-bold"><?= SUB_TITLE_SUB_TOTAL ?> <?= $cartShowTotal ?></div>
                 </td>
             </tr>
+            </tbody>
         </table>
     </div>
 
