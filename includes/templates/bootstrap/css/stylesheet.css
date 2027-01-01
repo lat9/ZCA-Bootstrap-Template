@@ -195,3 +195,109 @@ a {
 .qmax > br {
     display: none;
 }
+
+/* Shopping cart: stack each product on small screens without duplicating form controls. */
+#shoppingcartBody .cartProductDetails {
+    min-width: 0;
+}
+
+@media (max-width: 767.98px) {
+    #shoppingCartDefault-cartTableDisplay,
+    #shoppingCartDefault-cartTableDisplay tbody {
+        display: block;
+        width: 100%;
+        border: 0;
+    }
+
+    /* Retain column headings for assistive technology. */
+    #shoppingCartDefault-cartTableDisplay thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    .cart-product-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas: "product product product"
+                             "price total total"
+                             "qty update remove";
+        align-items: center;
+        border: 1px solid rgba(0, 0, 0, .125);
+        border-radius: .25rem;
+        margin-bottom: .75rem;
+        padding: .25rem;
+    }
+
+    #shoppingCartDefault-cartTableDisplay .cart-product-row > td {
+        display: block;
+        width: auto;
+        min-width: 0;
+        border: 0;
+        padding: .375rem .5rem;
+        overflow-wrap: break-word;
+    }
+
+    .cart-product-row .productsCell { grid-area: product; }
+    .cart-product-row .priceCell { grid-area: price; }
+    .cart-product-row .totalsCell { grid-area: total; text-align: right; font-weight: bold; }
+    .cart-product-row .qtyCell { grid-area: qty; }
+    .cart-product-row .qtyUpdateCell { grid-area: update; }
+    .cart-product-row .removeCell { grid-area: remove; }
+
+    .cart-product-row .cartProductImage {
+        flex: 0 0 clamp(48px, 16vw, 64px);
+        max-width: 64px;
+    }
+
+    .cart-product-row .productsCell-attributes ul {
+        padding-left: 1rem;
+        margin: .25rem 0 0;
+    }
+
+    #shoppingcartBody .cart-product-row .qtyCell input[name="cart_quantity[]"]:not([type="hidden"]) {
+        display: inline-block;
+        width: 3.5rem;
+        max-width: 100%;
+        min-height: 2.5rem;
+    }
+
+    .cart-product-row .qtyUpdateCell .btn,
+    .cart-product-row .removeCell .btn,
+    #shoppingcartBody #cartUpdate .btn {
+        width: auto;
+        min-width: 2.5rem;
+        min-height: 2.5rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .cart-summary-row {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+    }
+
+    #shoppingCartDefault-cartTableDisplay .cart-summary-row > td {
+        display: block;
+        border: 0;
+        min-width: 0;
+    }
+
+    #shoppingCartDefault-btn-toolbar {
+        flex-direction: column;
+    }
+
+    #shoppingCartDefault-btn-toolbar > *,
+    #shoppingCartDefault-btn-toolbar .btn {
+        width: 100%;
+    }
+
+    #shoppingCartDefault-btn-toolbar > * {
+        margin-bottom: .5rem;
+    }
+}
